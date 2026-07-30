@@ -1,1 +1,525 @@
-yo
+local CozyUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/nice71548-bot/Cozy-ui/refs/heads/main/Library"))()
+
+local Window = CozyUI:CreateWindow({
+    Name = "Cozy Hub"
+})
+
+local Tab_Main = Window:CreateTab("Main")
+local Tab_Admin = Window:CreateTab("admin scripts")
+local Tab_FEGenesis =
+Window:CreateTab("FE genesis")
+-- [[ MAIN TAB SCRIPTS ]] --
+
+Tab_Main:CreateButton("Cozy gui(rayfield)", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\71\54\104\81\102\85\117\119"))()
+    end)
+end)
+
+Tab_Main:CreateButton("backdoor scanner not mine, mine is broken", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Starlight-Scanner-213808"))()
+    end)
+end)
+
+Tab_Main:CreateButton("black hole script(uses unachored parts to fling)", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers"))("More Scripts: t.me/arceusxscripts")
+    end)
+end)
+
+Tab_Main:CreateButton("NPC panel made by patrick (credits in the script)", function()
+    task.spawn(function()
+        -- 1. rules: it is forbidden to change the credit name, this script was created by @im_patrick you will be charged dcma for changing the credit
+        -- 2. rules: changing the code using AI and claiming it as your own is not allowed
+
+        if patricknpcpanel then return end; patricknpcpanel = true
+
+        local github = "https://raw.githubusercontent.com/randomstring0/fe-source/refs/heads/main/NPC"
+        local load = loadstring(game:HttpGet(github .. "/module.Luau"))()
+
+        saved = loadstring(game:HttpGet(github .. "/table.luau"))()
+
+        local save = saved or {}
+
+        local g2l = load.G2L
+        local new = load.create()
+
+        local lighting = game:GetService("Lighting")
+        local tweenservice = game:GetService("TweenService")
+        local rs = game:GetService("RunService")
+        local ws = game:GetService("Workspace")
+        local plrs = game:GetService("Players")
+        local lp = plrs.LocalPlayer
+        local mouse = lp:GetMouse()
+
+        local fast = TweenInfo.new(.5, Enum.EasingStyle.Exponential)
+        local medium = TweenInfo.new(.67)
+        local slow = TweenInfo.new(.8)
+
+        local rad = 150
+        local currentnpc
+
+        local highlight = Instance.new("Highlight")
+        highlight.Parent = lp
+        highlight.FillTransparency = 1
+        highlight.OutlineTransparency = 1
+
+        local light = function(adornee, color)
+            task.spawn(function()
+                highlight.Adornee = adornee
+                highlight.OutlineColor = color
+                tweenservice:Create(highlight, medium, {OutlineTransparency  = 0}):Play()
+                task.wait(.5)
+                tweenservice:Create(highlight, medium, {OutlineTransparency  = 1}):Play()
+            end)	
+        end
+
+        local isnpc = function(ins)
+            local humanoid = ins:FindFirstChildOfClass("Humanoid")
+            local player = plrs:GetPlayerFromCharacter(ins)
+
+            if humanoid and not player then
+                return ins 
+            end
+
+            return nil
+        end
+
+        new:mainbutton(save["1"].title, save["1"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part and partowner(part) then
+                    local hum = currentnpc:FindFirstChildOfClass("Humanoid")
+                    if hum then
+                        hum:ChangeState(save["1"].val)
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        new:mainbutton(save["2"].title, save["2"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part and partowner(part) then
+                    if lp and lp.Character then
+                        local char = lp.Character
+                        currentnpc:PivotTo(char:GetPivot())
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        new:mainbutton(save["3"].title, save["3"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part then
+                    if lp and lp.Character then
+                        local char = lp.Character
+                        char:PivotTo(currentnpc:GetPivot())
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        local chr, cons
+        new:maintoggle(save["4"].title, save["4"].des, function(a)
+            if a then
+                if currentnpc then
+                    local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                    if part and partowner(part) then
+                        if lp and lp.Character then
+                            chr = lp.Character
+                            lp.Character = currentnpc
+                            ws.CurrentCamera.CameraSubject = currentnpc:FindFirstChild("HumanoidRootPart")
+                            local move = 0.01
+                            cons = rs.PreSimulation:Connect(function()
+                                local hum = lp.Character:FindFirstChildOfClass("Humanoid")
+                                if lp.Character and hum then
+                                    hum.RootPart.CFrame += vector.create(0,move,0)
+                                    move = -move
+                                else
+                                    if cons then
+                                        cons:Disconnect()
+                                        cons = nil
+                                    end
+                                end
+                            end)
+                        end
+                    else
+                        light(currentnpc, Color3.fromRGB(255, 0, 0))
+                    end
+                end
+            else
+                if chr then
+                    lp.Character = chr
+                    ws.CurrentCamera.CameraSubject = chr.Humanoid
+                    chr = nil
+                    if cons then
+                        cons:Disconnect()
+                        cons = nil
+                    end
+                end
+            end
+        end)
+
+        new:mainbutton(save["5"].title, save["5"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part and partowner(part) then
+                    if lp and lp.Character then
+                        local char = lp.Character
+                        currentnpc:PivotTo(CFrame.new(0, 1000, 0))
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        new:mainbutton(save["6"].title, save["6"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part and partowner(part) then
+                    local hum = currentnpc:FindFirstChildOfClass("Humanoid")
+                    if hum then
+                        hum.Sit = not hum.Sit
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        new:mainbutton(save["7"].title, save["7"].des, function()
+            if currentnpc then
+                local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                if part and partowner(part) then
+                    local hum = currentnpc:FindFirstChildOfClass("Humanoid")
+                    if hum then
+                        hum:ChangeState(save["7"].val)
+                    end
+                else
+                    light(currentnpc, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        local con, follownpc
+        follownpc = new:maintoggle(save["8"].title, save["8"].des, function(a)
+            if a then
+                con = rs.RenderStepped:Connect(function()
+                    if currentnpc then
+                        local part = currentnpc:FindFirstChild("HumanoidRootPart")
+                        if part and partowner(part) then
+                            local hum = currentnpc:FindFirstChildOfClass("Humanoid")
+                            if hum then
+                                local hrp=lp.Character:FindFirstChild("HumanoidRootPart")
+                                if hrp then
+                                    hum:MoveTo(hrp.Position + Vector3.new(-4,0,0))
+                                end
+                            end
+                        else
+                            light(currentnpc, Color3.fromRGB(255, 0, 0))
+                            if con then
+                                follownpc:swich(false)
+                                con:Disconnect()
+                                con = nil
+                            end
+                        end
+                    else
+                        if con then
+                            follownpc:swich(false)
+                            con:Disconnect()
+                            con = nil
+                        end
+                    end
+                end)
+            else
+                if con then
+                    con:Disconnect()
+                    con = nil
+                end
+            end
+        end)
+
+        local con1
+        new:extratoggle(save["9"].title, function(a)
+            if a then
+                con1 = rs.Stepped:Connect(function()
+                    local hrp1 = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+                    if not hrp1 then return end
+
+                    local nbp = ws:GetPartBoundsInRadius(hrp1.Position, 13)
+                    for _, part in pairs(nbp) do
+                        local model = part:FindFirstAncestorOfClass("Model")
+                        if model and isnpc(model) then
+                            local npc = model
+                            local hrp = npc:FindFirstChild("HumanoidRootPart")
+                            if hrp and partowner(hrp) and not hrp.Anchored and npc ~= lp.Character then
+                                local hum = npc:FindFirstChildOfClass("Humanoid")
+                                if hum then
+                                    hum:ChangeState(save["9"].val)
+                                end
+                            end
+                        end
+                    end
+                end)
+            else
+                if con1 then
+                    con1:Disconnect()
+                    con1 = nil
+                end
+            end
+        end)
+
+        local con2
+        new:extratoggle(save["10"].title, function(a)
+            if a then
+                con2 = rs.Stepped:Connect(function()
+                    local hrp1 = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+                    if not hrp1 then return end
+
+                    local nbp = ws:GetPartBoundsInRadius(hrp1.Position, 13)
+                    for _, part in pairs(nbp) do
+                        local model = part:FindFirstAncestorOfClass("Model")
+                        if model and isnpc(model) then
+                            local npc = model
+                            local hrp = npc:FindFirstChild("HumanoidRootPart")
+                            if hrp and partowner(hrp) and not hrp.Anchored and npc ~= lp.Character then
+                                local hum = npc:FindFirstChildOfClass("Humanoid")
+                                if hum then
+                                    hum:ChangeState(save["10"].val)
+                                end
+                            end
+                        end
+                    end
+                end)
+            else
+                if con2 then
+                    con2:Disconnect()
+                    con2 = nil
+                end
+            end
+        end)
+
+        mouse.Button1Down:Connect(function()
+            if clicknpc and mouse.Target and mouse.Target.Parent:FindFirstChild("HumanoidRootPart") then
+                if mouse.Target.Parent:FindFirstChild("HumanoidRootPart").Anchored == false then
+                    if not plrs:GetPlayerFromCharacter(mouse.Target.Parent) then
+                        if partowner(mouse.Target.Parent:FindFirstChild("HumanoidRootPart")) then
+                            currentnpc = mouse.Target.Parent
+                            light(currentnpc, Color3.fromRGB(0, 255, 0))
+                        else
+                            light(mouse.Target.Parent, Color3.fromRGB(255, 0, 0))
+                        end
+                    end
+                else
+                    light(mouse.Target.Parent, Color3.fromRGB(255, 0, 0))
+                end
+            end
+        end)
+
+        rs.RenderStepped:Connect(function()
+            if sethiddenproperty then
+                sethiddenproperty(lp,"SimulationRadius",rad)
+            else
+                lp.SimulationRadius=rad
+            end
+        end)
+
+        return g2l, require;
+    end)
+end)
+
+Tab_Main:CreateButton("touch fling", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-TOUCH-FLING-30401"))() 
+    end)
+end)
+
+Tab_Main:CreateButton("nds god mode script", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Natural-Disaster-Survival-NATURAL-DISASTER-GOD-MODE-200705"))() 
+    end)
+end)
+Tab_Main:CreateButton("Hexagon Client", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/nxvap/hexagon/main/brookhaven"))()
+    end)
+end)
+
+-- [[ ADMIN TAB SCRIPTS ]] --
+
+Tab_Admin:CreateButton("infinite yield", function()
+    task.spawn(function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/DarkNetworks/Infinite-Yield/main/latest.lua'))()
+    end)
+end)
+
+Tab_Admin:CreateButton("Nameless admin", function()
+    task.spawn(function()     
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source"))() 
+    end)
+end)
+Tab_Admin:CreateButton("AKADMIN", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://absent.wtf/AKADMIN.lua"))()
+    end)
+end)
+-----FE Genesis tab---‐-----
+-- Krystal Dance
+Tab_FEGenesis:CreateButton("Krystal Dance", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Krystal%20Dance"))()
+    end)
+end)
+
+-- Karambit
+Tab_FEGenesis:CreateButton("Karambit", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Karambit"))()
+    end)
+end)
+
+-- Good Cop Bad Cop
+Tab_FEGenesis:CreateButton("Good Cop Bad Cop", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Good%20Cop%20Bad%20Cop"))()
+    end)
+end)
+
+-- Goner
+Tab_FEGenesis:CreateButton("Goner", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Goner"))()
+    end)
+end)
+
+-- Gale Fighter
+Tab_FEGenesis:CreateButton("Gale Fighter", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Gale%20Fighter"))()
+    end)
+end)
+
+-- Dear Sister
+Tab_FEGenesis:CreateButton("Dear Sister", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Dearsister"))()
+    end)
+end)
+
+-- Banisher
+Tab_FEGenesis:CreateButton("Banisher", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Banisher"))()
+    end)
+end)
+
+-- Dearsis
+Tab_FEGenesis:CreateButton("Dearsis", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Dearsis"))()
+    end)
+end)
+
+-- Ban Hammer
+Tab_FEGenesis:CreateButton("Ban Hammer", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Ban%20Hammer"))()
+    end)
+end)
+
+-- AK-47
+Tab_FEGenesis:CreateButton("AK-47", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/AK-47"))()
+    end)
+end)--Sniper---
+Tab_FEGenesis:CreateButton("Sniper", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Sniper"))()
+    end)
+end)
+
+-- Sin Dragon
+Tab_FEGenesis:CreateButton("Sin Dragon", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Sin%20Dragon"))()
+    end)
+end)
+
+-- Sadist Genocider
+Tab_FEGenesis:CreateButton("Sadist Genocider", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Sadist%20Genocider"))()
+    end)
+end)
+
+-- Puppet Master
+Tab_FEGenesis:CreateButton("Puppet Master", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Puppet%20Master"))()
+    end)
+end)
+
+-- Pistol
+Tab_FEGenesis:CreateButton("Pistol", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Pistol"))()
+    end)
+end)
+
+-- Neptunian V
+Tab_FEGenesis:CreateButton("Neptunian V", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Neptunian%20V"))()
+    end)
+end)
+
+-- Neko
+Tab_FEGenesis:CreateButton("Neko", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Neko"))()
+    end)
+end)
+
+-- Motorcycle
+Tab_FEGenesis:CreateButton("Motorcycle", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Motorcycle"))()
+    end)
+end)
+
+-- Minigun
+Tab_FEGenesis:CreateButton("Minigun", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Minigun"))()
+    end)
+end)
+
+-- Linked Sword
+Tab_FEGenesis:CreateButton("Linked Sword", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Linked%20Sword"))()
+    end)
+end)
+
+-- Lightning Cannon
+Tab_FEGenesis:CreateButton("Lightning Cannon", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/GenesisFE/Genesis/main/Loadstrings/Lightning%20Cannon"))()
+    end)
+end)
+Tab_FEGenesis:CreateButton("patchma hub use with fe genesis", function()
+    task.spawn(function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-FE-patchma-hub-by-myworld-60137"))()
+    end)
+end)
